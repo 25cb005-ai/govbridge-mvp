@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GovBridge · Smart Procurement Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Arial,sans-serif;background:#f8fafc;color:#0f172a;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.container{max-width:1180px;margin:auto;padding:0 18px}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 18px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em}
+.logoMark{width:36px;height:36px;border-radius:11px;background:#0f172a;color:white;display:grid;place-items:center}
+.btn{border:1px solid #cbd5e1;background:white;border-radius:10px;padding:10px 15px;font-weight:650;color:#334155;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;line-height:1.2;transition:transform .15s ease,box-shadow .15s ease,filter .15s ease}
+.btn.primary{background:#2563eb;color:#fff;border-color:#2563eb}
+.btn.dark{background:#0f172a;color:#fff;border-color:#0f172a}
+.btn.success{background:#059669;color:#fff;border-color:#059669}
+.btn:hover{filter:brightness(.96)}
+/* Header portal entry points */
+.portalNav{display:flex;align-items:center;gap:12px;flex-wrap:nowrap}
+.btn.portal{height:42px;padding:0 18px;border-radius:10px;font-size:14px;font-weight:700;box-shadow:0 1px 2px #0f172a0a}
+.btn.portal:hover{transform:translateY(-1px);box-shadow:0 6px 16px #0f172a14;filter:none}
+.btn.portal.govPortal{background:#0f172a;color:#fff;border-color:#0f172a}
+.btn.portal.govPortal:hover{background:#1e293b}
+.btn.portal.startupPortal{background:#fff;color:#2563eb;border-color:#bfdbfe}
+.btn.portal.startupPortal:hover{background:#eff6ff}
+/* Hero CTA sizing — medium-large, not oversized */
+.btn.heroLg{height:50px;padding:0 24px;font-size:15.5px;border-radius:10px}
+@media(max-width:600px){.btn.portal{height:38px;padding:0 13px;font-size:12.5px}.portalNav{gap:8px}.btn.heroLg{height:44px;padding:0 18px;font-size:14px}}
+.landing{text-align:center;padding:55px 18px 80px}
+.kicker,.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;font-size:12px;font-weight:700}
+.kicker{padding:6px 12px;border:1px solid #cbd5e1;background:#fff;color:#64748b}
+h1{font-size:48px;letter-spacing:-.04em;margin-top:18px}
+.tagline{font-size:27px;font-weight:800;color:#2563eb;margin-top:10px}
+.sub{max-width:680px;margin:18px auto;color:#64748b;line-height:1.65}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:25px}
+.workflow{max-width:980px;margin:0 auto 70px;background:white;border:1px solid #e2e8f0;border-radius:18px;padding:35px}
+.steps{display:flex;justify-content:space-between;align-items:center}
+.step{text-align:center;flex:1}
+.stepIcon{width:48px;height:48px;margin:auto;border-radius:15px;background:#eff6ff;color:#2563eb;display:grid;place-items:center;font-weight:800}
+.stepLine{height:2px;background:#cbd5e1;flex:1}
+.why{max-width:980px;margin:auto;padding:0 18px 80px}
+.why h2{text-align:center;margin-bottom:25px}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:20px;box-shadow:0 1px 2px #00000008}
+.app{display:flex;min-height:100vh}
+.sidebar{width:245px;background:white;border-right:1px solid #e2e8f0;padding:22px 12px;display:flex;flex-direction:column}
+.sideLogo{padding:4px 12px 25px}.sideLogo small{display:block;color:#94a3b8;margin-left:46px;font-size:11px}
+.nav{display:grid;gap:4px}.nav button{border:0;background:transparent;text-align:left;padding:12px;border-radius:11px;color:#64748b;font-weight:600}.nav button.active{background:#eff6ff;color:#1d4ed8}.nav button:hover{background:#f1f5f9}
+.main{flex:1;min-width:0}.topbar{height:65px;background:#ffffffee;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;padding:10px 22px;position:sticky;top:0;z-index:5}
+.search{width:380px;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:11px;padding:10px 13px;outline:none}
+.content{max-width:1180px;margin:auto;padding:25px 20px 60px}
+.pageHead{display:flex;justify-content:space-between;gap:15px;align-items:flex-start;margin-bottom:22px}.pageHead h2{font-size:25px}.muted{color:#64748b;font-size:14px;margin-top:5px}
+.stat{padding:18px}.stat small{color:#94a3b8;font-weight:700;text-transform:uppercase;font-size:11px}.stat strong{display:block;font-size:31px;margin-top:7px}
+.problemCard{transition:.2s}.problemCard:hover,.startup:hover{transform:translateY(-2px);box-shadow:0 7px 18px #0000000b}
+.badge{padding:5px 9px;border:1px solid}.success{background:#ecfdf5;color:#047857;border-color:#a7f3d0}.warning{background:#fffbeb;color:#92400e;border-color:#fde68a}.danger{background:#fef2f2;color:#b91c1c;border-color:#fecaca}.neutral{background:#f1f5f9;color:#475569;border-color:#cbd5e1}.brand{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.mt{margin-top:18px}.mt2{margin-top:10px}
+.input{width:100%;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;outline:none;background:white}.input:focus{border-color:#3b82f6;box-shadow:0 0 0 3px #3b82f61c}
+label{display:block;color:#64748b;font-size:12px;font-weight:700;margin-bottom:6px}
+.form{display:grid;gap:17px}.formActions{margin-top:2px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}.tag{border:1px solid #cbd5e1;background:white;color:#64748b;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:700}.tag.on{background:#eff6ff;border-color:#3b82f6;color:#1d4ed8}
+.preview{border:1px solid #a7f3d0;background:white}.successBox{background:#ecfdf5;border:1px solid #a7f3d0;color:#047857;border-radius:12px;padding:12px}
+.startup{transition:.2s}.score{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;border:6px solid #10b981;font-size:17px;font-weight:800;flex-shrink:0}.startupHead{display:flex;align-items:center;gap:15px}.startupBtns{display:flex;gap:8px;flex-wrap:wrap}.whyMatch{background:#f1f5f9;border-radius:11px;padding:12px;margin-top:15px;color:#475569;font-size:14px}.breakdown{margin-top:15px;border-top:1px solid #f1f5f9;padding-top:15px}.bar{height:7px;background:#f1f5f9;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#2563eb}
+.milestone{padding:18px}.progress{height:8px;background:#f1f5f9;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:#2563eb}
+.metric strong{font-size:25px}.metric small{color:#94a3b8}.timeline{border-left:2px dashed #cbd5e1;padding-left:20px;display:grid;gap:18px}.dot{width:10px;height:10px;background:#2563eb;border-radius:50%;display:inline-block;margin-right:8px}
+.chart{display:flex;align-items:flex-end;height:210px;gap:28px;padding:15px 15px 0;border-top:1px solid #f1f5f9}.barCol{flex:1;text-align:center;height:100%;display:flex;flex-direction:column;justify-content:flex-end}.barCol i{display:block;background:#2563eb;border-radius:7px 7px 0 0;min-height:5px}.barCol span{font-size:12px;color:#64748b;margin-top:7px}
+.modal{position:fixed;inset:0;background:#0f172a66;backdrop-filter:blur(4px);display:grid;place-items:center;padding:18px;z-index:20}.modalBox{background:white;border-radius:16px;padding:22px;max-width:500px;width:100%;box-shadow:0 20px 40px #0002;max-height:88vh;overflow:auto}.modalActions{display:flex;justify-content:flex-end;gap:8px;margin-top:22px}
+footer{text-align:center;border-top:1px solid #e2e8f0;padding:25px;color:#64748b;font-size:13px}
+.applyWrap{max-width:760px;margin:0 auto;padding:40px 18px 80px}.applyWrap .card{padding:28px}
+.fileBox{border:2px dashed #cbd5e1;border-radius:12px;padding:22px;text-align:center;color:#64748b;background:#f8fafc;cursor:pointer}.fileBox.has{border-color:#10b981;background:#ecfdf5;color:#047857;font-weight:700}.fileBox input{display:none}
+.successScreen{max-width:520px;margin:70px auto;text-align:center}.successScreen .stepIcon{width:64px;height:64px;font-size:26px;background:#ecfdf5;color:#059669;margin:0 auto 18px;border-radius:20px}
+.appCard{padding:18px}.backLink{color:#64748b;font-size:13px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+/* ---- Hero (landing upper section) — scoped so it never touches shared .card/.btn/.step used in the app ---- */
+@media (prefers-reduced-motion: no-preference){
+  .landing{position:relative;overflow:hidden;isolation:isolate}
+  .heroBg{position:absolute;inset:-20% -10% auto -10%;height:640px;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(420px 320px at 18% 20%,#bfdbfe66,transparent 65%),
+      radial-gradient(380px 300px at 82% 15%,#a7f3d055,transparent 65%),
+      radial-gradient(460px 360px at 50% 60%,#c7d2fe4d,transparent 70%);
+    filter:blur(6px);animation:heroDrift 16s ease-in-out infinite alternate}
+  .heroGrid{position:absolute;inset:-20% -10% auto -10%;height:640px;z-index:-1;pointer-events:none;opacity:.5;
+    background-image:radial-gradient(#94a3b855 1px,transparent 1.5px);background-size:26px 26px;
+    -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 20%,#000 40%,transparent 85%);
+    mask-image:radial-gradient(ellipse 70% 60% at 50% 20%,#000 40%,transparent 85%)}
+  @keyframes heroDrift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-2%,2%) scale(1.06)}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes popDot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.6);opacity:.55}}
+  @keyframes floatNode{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .landing .kicker,.landing h1,.landing .tagline,.landing .sub,.landing .bridgeViz,.landing .actions{opacity:0;animation:fadeUp .7s ease forwards}
+  .landing .kicker{animation-delay:.05s}
+  .landing h1{animation-delay:.18s}
+  .landing .tagline{animation-delay:.32s}
+  .landing .sub{animation-delay:.46s}
+  .landing .bridgeViz{animation-delay:.58s}
+  .landing .actions{animation-delay:.74s}
+  .workflow .step{opacity:0;animation:fadeUp .6s ease forwards}
+  .why .grid .card{opacity:0;animation:fadeUp .6s ease forwards}
+  .landing .kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:#10b981;display:inline-block;animation:popDot 1.8s ease-in-out infinite}
+  .bridgeViz .bridgeNode{animation:floatNode 4s ease-in-out infinite}
+  .bridgeViz .bridgeNode.startup{animation-delay:.6s}
+  .landing .actions .btn{position:relative;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease}
+  .landing .actions .btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px #0f172a1f}
+  .landing .actions .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,#ffffff5c 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s ease}
+  .landing .actions .btn:hover::after{transform:translateX(120%)}
+}
+.landing h1{font-family:'Space Grotesk',Inter,Arial,sans-serif}
+.bridgeViz{max-width:640px;margin:38px auto 6px;display:flex;align-items:center;justify-content:center;gap:14px}
+.bridgeViz .bridgeNode{display:flex;flex-direction:column;align-items:center;gap:6px;flex-shrink:0;width:118px}
+.bridgeViz .bridgeNode .emoji{width:52px;height:52px;border-radius:16px;background:#fff;border:1px solid #e2e8f0;display:grid;place-items:center;font-size:22px;box-shadow:0 6px 16px #0f172a0f}
+.bridgeViz .bridgeNode small{font-size:11px;font-weight:700;color:#64748b;text-align:center}
+.bridgeViz svg{flex:1;min-width:0;height:64px;overflow:visible}
+@media(max-width:640px){.bridgeViz{gap:8px}.bridgeViz .bridgeNode{width:84px}.bridgeViz .bridgeNode .emoji{width:42px;height:42px;font-size:18px}}
+@media(max-width:900px){.sidebar{display:none}.g3,.g4{grid-template-columns:repeat(2,1fr)}.search{display:none}}
+@media(max-width:600px){h1{font-size:39px}.tagline{font-size:21px}.g2,.g3,.g4{grid-template-columns:1fr}.steps{flex-direction:column;gap:10px}.stepLine{width:2px;height:25px;flex:none}.topbar{justify-content:flex-end}.content{padding:20px 14px}.startupHead{align-items:flex-start;flex-wrap:wrap}.pageHead{flex-direction:column}
+header{flex-wrap:wrap;row-gap:12px;padding:16px 18px}
+header .logo{font-size:15px;gap:8px}
+header .logoMark{width:30px;height:30px;border-radius:9px;flex-shrink:0}
+header .row{width:100%;justify-content:center}
+header .btn{font-size:13px;padding:9px 12px}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+let startups=[
+{id:'trafficiq',name:'TrafficIQ',tagline:'AI-powered traffic prediction and optimization platform.',score:92,status:'Highly Recommended',why:'Strong match because TrafficIQ has AI and real-time traffic analytics capabilities and prior urban mobility experience.',founded:'2021',hq:'Bengaluru, India',team:'34 employees',tech:95,exp:90,cap:94,pilot:88},
+{id:'urbanflow',name:'UrbanFlow AI',tagline:'Adaptive signal control for congested urban corridors.',score:84,status:'Good Match',why:'Good match — covers most required capabilities and has deployed adaptive signalling in two cities.',founded:'2019',hq:'Pune, India',team:'51 employees',tech:86,exp:82,cap:85,pilot:80},
+{id:'roadsense',name:'RoadSense',tagline:'Computer-vision sensors for intersection-level congestion.',score:76,status:'Potential Match',why:'Potential match — meets core technology requirements but has limited prior traffic-scale deployments.',founded:'2022',hq:'Hyderabad, India',team:'19 employees',tech:78,exp:70,cap:79,pilot:72},
+{id:'civicvision',name:'CivicVision',tagline:'General-purpose civic analytics and reporting dashboards.',score:68,status:'Limited Match',why:'Limited match — offers analytics dashboards but lacks dedicated real-time traffic prediction.',founded:'2020',hq:'Chennai, India',team:'27 employees',tech:64,exp:68,cap:66,pilot:74}
+];
+const nav=[['dashboard','Dashboard'],['problem','Problem Briefs'],['matching','Startup Matching'],['applications','Applications'],['pilot','Pilots'],['evidence','Evidence'],['decisions','Decisions']];
+const state={page:'landing',demo:false,generated:false,selected:null,decision:null,expanded:'trafficiq',caps:['AI / ML','Computer Vision','Real-time Analytics'],milestones:[
+{id:'m1',title:'Traffic Data Integration',status:'Completed',result:'12 intersections connected.'},
+{id:'m2',title:'AI Model Deployment',status:'Completed',result:'Prediction accuracy: 87%'},
+{id:'m3',title:'Live Pilot',status:'In Progress',result:'',progress:72},
+{id:'m4',title:'Final Evaluation',status:'Pending',result:''}
+],activity:[],applications:[],applyCaps:[],applySubmitted:false};
+const caps=['AI / ML','Computer Vision','IoT','Real-time Analytics','Mobile Application','Cloud Platform'];
+function badge(s){let c=/completed|achieved|recommended|verified|good match|scale/i.test(s)?'success':/progress|matching|potential|improve|review/i.test(s)?'warning':/limited|stop|rejected/i.test(s)?'danger':'neutral';return `<span class="badge ${c}">● ${s}</span>`}
+function pageHead(title,sub,button=''){return `<div class="pageHead"><div><h2>${title}</h2><p class="muted">${sub}</p></div>${button}</div>`}
+function dashboard(){
+let stats=[['Active Problems',12],['Startups Shortlisted',28+state.applications.filter(a=>a.status==='Shortlisted').length],['Active Pilots',5],['Startup Applications',state.applications.length]];
+return pageHead('Good morning, Officer 👋','Track problems, pilots and evidence in one place.')+
+`<div class="grid g4">${stats.map(x=>`<div class="card stat"><small>${x[0]}</small><strong>${x[1]}</strong></div>`).join('')}</div>
+<div class="row mt"><h3>Active Procurement Problems</h3><button class="btn primary" onclick="go('problem')">＋ New Problem Brief</button></div>
+<div class="grid g3 mt">${[
+['Smart Traffic Management','Urban Development','Matching','8','matching'],
+['Waste Collection Optimization','Municipal Administration','Pilot Running','72%','pilot'],
+['Water Leakage Detection','Public Works','Decision Pending','89% target','evidence']
+].map(p=>`<div class="card problemCard" onclick="go('${p[4]}')" style="cursor:pointer"><div class="row"><b>${p[0]}</b>${badge(p[2])}</div><p class="muted">${p[1]}</p><div class="mt2 row"><small class="muted">Potential startups / progress</small><b>${p[3]}</b></div><p class="mt2" style="color:#2563eb;font-size:13px;font-weight:700">Open →</p></div>`).join('')}</div>
+<div class="row mt"><h3>Recent Startup Applications</h3><button class="btn" onclick="go('applications')">View All →</button></div>
+${state.applications.length?`<div class="grid g3 mt">${state.applications.slice(0,3).map(a=>`<div class="card problemCard" onclick="go('applications')" style="cursor:pointer"><div class="row"><b>${a.name}</b>${badge(a.status)}</div><p class="muted">${a.tagline||a.email}</p><p class="mt2" style="color:#2563eb;font-size:13px;font-weight:700">Review →</p></div>`).join('')}</div>`:`<div class="card mt" style="color:#94a3b8">No applications yet — share the Startup Portal link (🚀 For Startups, on the home page) so startups can send their resume / pitch deck directly.</div>`}
+<div class="card mt"><h3>Pilot Performance</h3><div class="chart">${[82,91,74,88].map((v,i)=>`<div class="barCol"><i style="height:${v*1.6}px"></i><span>Pilot ${i+1}<br>${v}%</span></div>`).join('')}</div><p class="muted">Evidence-backed decisions are easier to defend and compare.</p></div>`;
+}
+function problem(){
+return pageHead('Create a Problem Brief','Turn a real-world government problem into a measurable requirement.')+
+`<div class="grid g2"><div class="card form">
+${[['Problem Title','Smart Traffic Congestion Management','title'],['Problem Description','Traffic congestion around major intersections causes long waiting times and inefficient road usage during peak hours.','desc'],['Department','Urban Development','dept'],['Location','Chennai','loc'],['Current Challenge','Average peak-hour waiting time is 18 minutes.','challenge'],['Desired Outcome','Reduce average waiting time by at least 20%.','outcome'],['Pilot Duration','90 days','duration']].map((x,i)=>`<div><label>${x[0]}</label>${i==1?`<textarea id="${x[2]}" class="input" rows="3">${x[1]}</textarea>`:`<input id="${x[2]}" class="input" value="${x[1]}">`}</div>`).join('')}
+<div><label>Required Capabilities</label><div class="tags">${caps.map(c=>`<button class="tag ${state.caps.includes(c)?'on':''}" onclick="toggleCap('${c}')">${c}</button>`).join('')}</div></div>
+<div><label>Success Metrics</label><div class="grid g2"><input class="input" value="Average waiting time"><input class="input" value="20% reduction"><input class="input" value="Traffic throughput"><input class="input" value="15% improvement"><input class="input" value="System uptime"><input class="input" value="95%"></div></div>
+<button class="btn dark" onclick="generate()">✦ Generate Problem Brief</button></div>
+<div class="card preview">${state.generated?`<div class="successBox"><b>✓ Problem Brief Generated</b><p class="mt2">Structured requirements are ready for startup matching.</p></div>
+<h3 class="mt">Objective</h3><p class="muted">Reduce peak-hour traffic congestion using technology-driven monitoring and optimization.</p>
+<h3 class="mt">Required Capabilities</h3><div class="tags mt2">${['AI Analytics','Real-time Monitoring','Computer Vision','Traffic Prediction'].map(x=>`<span class="tag on">${x}</span>`).join('')}</div>
+<h3 class="mt">Success Criteria</h3><ul class="muted mt2" style="line-height:2"><li>20% reduction in waiting time</li><li>15% improvement in throughput</li><li>95% system uptime</li></ul>
+<button class="btn primary mt" onclick="go('matching')">Find Matching Startups →</button>`:`<div style="min-height:400px;display:grid;place-items:center;text-align:center;color:#94a3b8">✦<br>Fill in the problem details and generate a structured brief.</div>`}</div></div>`;
+}
+function matching(){
+return pageHead('Startup Matching','Find startups that fit the problem — and understand why.')+
+`<div class="card"><small class="muted">PROBLEM</small><h3 class="mt2">Smart Traffic Congestion Management</h3><p class="muted">Required capabilities: <b>AI/ML · Computer Vision · Real-time Analytics</b></p></div>
+${state.selected?`<div class="successBox mt row"><b>✓ ${state.selected.name} selected for pilot</b><button class="btn success" onclick="go('pilot')">Start Pilot →</button></div>`:''}
+<div class="grid mt">${startups.map(s=>`<div class="card startup"><div class="startupHead"><div class="score" style="border-color:${s.score>=85?'#10b981':s.score>=70?'#2563eb':'#f59e0b'}">${s.score}%</div><div style="flex:1"><div class="row"><div><h3>${s.name}</h3><p class="muted">${s.tagline}</p></div>${badge(s.status)}</div></div></div>
+<div class="startupBtns" style="justify-content:flex-end;margin-top:-8px"><button class="btn" onclick="profile('${s.id}')">View Profile</button><button class="btn primary" onclick="selectStartup('${s.id}')">${state.selected?.id===s.id?'Selected ✓':'Select for Pilot'}</button></div>
+<div class="whyMatch"><b>Why this match?</b> ${s.why}</div><button class="btn" style="border:0;padding-left:0;margin-top:10px" onclick="expand('${s.id}')">Why this score? ${state.expanded===s.id?'▲':'▼'}</button>
+${state.expanded===s.id?`<div class="breakdown grid g2"><div><b>Score Breakdown</b>${[['Technology Fit',s.tech],['Experience',s.exp],['Capability Fit',s.cap],['Pilot Readiness',s.pilot]].map(x=>`<div class="mt2"><div class="row"><small>${x[0]}</small><small>${x[1]}%</small></div><div class="bar"><i style="width:${x[1]}%"></i></div></div>`).join('')}</div><div><b>Explainable Matching</b><p class="muted mt2">Technology Fit: Strong</p><p class="muted">Relevant Experience: Strong</p><p class="muted">Pilot Readiness: Medium</p><p class="muted">Requirement Coverage: Strong</p></div></div>`:''}</div>`).join('')}</div>`;
+}
+function pilot(){
+let done=state.milestones.filter(m=>m.status==='Completed').length;
+return pageHead(`${state.selected?.name||'TrafficIQ'} — Smart Traffic Pilot`,'Pilot Running · 90 Days',`<button class="btn dark" onclick="go('evidence')">View Evidence →</button>`) +
+`<div class="card"><div class="row"><b>Overall Progress</b><strong style="color:#2563eb">72%</strong></div><div class="progress mt2"><i style="width:72%"></i></div><div class="grid g4 mt">${['Problem Defined','Startup Selected','Pilot Started','Final Evaluation'].map((x,i)=>`<div style="text-align:center"><div class="stepIcon" style="${i<done?'background:#ecfdf5;color:#059669':''}">${i<done?'✓':'○'}</div><small>${x}</small></div>`).join('')}</div></div>
+<h3 class="mt">Pilot Milestones</h3><div class="grid g2 mt">${state.milestones.map(m=>`<div class="card milestone"><div class="row"><b>${m.title}</b>${badge(m.status)}</div>${m.progress?`<div class="mt2"><div class="row"><small>Progress</small><small>${m.progress}%</small></div><div class="progress"><i style="width:${m.progress}%"></i></div></div>`:''}${m.result?`<p class="muted mt2">${m.result}</p>`:''}<button class="btn mt2" onclick="updateMilestone('${m.id}')">＋ Update Milestone</button></div>`).join('')}</div>
+<h3 class="mt">Pilot Metrics</h3><div class="grid g3 mt">${[['Average Waiting Time','14 min','18 min','22% ↓'],['Traffic Throughput','116/min','100/min','16% ↑'],['System Uptime','97%','—','97%']].map(m=>`<div class="card metric"><small>${m[0]}</small><div class="mt2"><strong>${m[1]}</strong> <small>was ${m[2]}</small></div><p style="color:#059669;font-weight:700">${m[3]}</p><small>Target achieved ✓</small></div>`).join('')}</div>`;
+}
+function evidence(){
+return pageHead('Pilot Evidence Report','Evidence collected from the pilot to support the next decision.')+
+`<div class="grid g2"><div><div class="card"><small class="muted">OVERALL PILOT PERFORMANCE</small><strong style="display:block;font-size:42px;color:#059669;margin-top:5px">89%</strong><p class="muted">Target Achievement</p></div>
+<div class="card mt"><h3>Evidence Summary</h3><div style="overflow:auto"><table style="width:100%;border-collapse:collapse;margin-top:14px;font-size:13px"><tr style="color:#94a3b8;text-align:left"><th>Metric</th><th>Baseline</th><th>Result</th><th>Target</th></tr>${[['Average Waiting Time','18 min','14 min','20% reduction'],['Traffic Throughput','100/min','116/min','15% increase'],['System Uptime','92%','97%','95%']].map(r=>`<tr>${r.map((c,i)=>`<td style="padding:12px 5px;border-top:1px solid #f1f5f9;font-weight:${i==2?700:400}">${c}</td>`).join('')}</tr>`).join('')}</table></div></div>
+<div class="card mt"><h3>Audit Timeline</h3><div class="timeline mt">${(state.activity.length?state.activity:[['27 Aug 2026','Officer created Problem Brief'],['27 Aug 2026','GovBridge generated startup shortlist'],['28 Aug 2026','TrafficIQ selected for pilot']]).map(a=>`<div><span class="dot"></span><small>${a[0]}</small><p>${a[1]}</p></div>`).join('')}</div></div></div>
+<div><div class="card"><h3>Recommended Next Step</h3><div class="successBox mt"><b>SCALE</b></div><ul class="muted mt2" style="line-height:2"><li>3/3 major success metrics achieved</li><li>Pilot target exceeded</li><li>System uptime above threshold</li><li>No critical issues reported</li></ul><div class="successBox mt2">🤖 <b>AI Recommendation:</b> Based on available pilot evidence, the system recommends SCALE.</div></div>
+<div class="card mt"><h3>Final Decision — Government Officer</h3>${state.decision?`<div class="successBox mt"><b>✓ Decision Recorded</b><p>TrafficIQ marked for ${state.decision.toLowerCase()}-up.</p></div>`:`<div class="grid g3 mt">${['SCALE','IMPROVE','STOP'].map(x=>`<button class="btn ${x==='SCALE'?'success':''}" onclick="decision('${x}')">${x}</button>`).join('')}</div>`}<p class="muted">AI supports the decision. The government officer makes the final decision.</p></div></div></div>`;
+}
+function decisions(){return pageHead('Decisions','Evidence-backed decisions across active procurement problems.')+
+`<div class="grid">${[['Smart Traffic Congestion Management','TrafficIQ',state.decision||'Decision Pending','evidence'],['Water Leakage Detection','AquaSense','Decision Pending','evidence'],['Waste Collection Optimization','CleanRoute AI','Pilot Running','pilot']].map(r=>`<div class="card row" style="cursor:pointer" onclick="go('${r[3]}')"><div><b>${r[0]}</b><p class="muted">Startup: ${r[1]}</p></div>${badge(r[2])}</div>`).join('')}</div>`}
+function applications(){
+return pageHead('Startup Applications',`${state.applications.length} application${state.applications.length===1?'':'s'} received via the public Startup Portal.`,`<a class="btn dark" href="#" onclick="event.preventDefault();window.open(location.href.split('#')[0],'_blank')">🚀 Open Startup Portal</a>`)+
+(state.applications.length?`<div class="grid g2">${state.applications.map(a=>`<div class="card appCard"><div class="row"><div><h3>${a.name}</h3><p class="muted">${a.tagline||'No tagline provided'}</p></div>${badge(a.status)}</div>
+<p class="muted mt2">${a.email} · Applied ${a.date}</p>
+${a.caps.length?`<div class="tags mt2">${a.caps.map(c=>`<span class="tag on">${c}</span>`).join('')}</div>`:''}
+<div class="whyMatch mt2">${a.fileName?`📎 <b>${a.fileName}</b> attached`:'No resume/deck attached'}</div>
+<div class="startupBtns mt2" style="justify-content:flex-end"><button class="btn" onclick="viewApplication('${a.id}')">View Details</button>${a.status==='Shortlisted'?`<button class="btn success" disabled>✓ Shortlisted</button>`:`<button class="btn primary" onclick="addToShortlist('${a.id}')">Shortlist for Matching</button>`}</div></div>`).join('')}</div>`
+:`<div class="card" style="min-height:260px;display:grid;place-items:center;text-align:center;color:#94a3b8">📭<br>No applications yet. Share the Startup Portal link with startups to receive resumes and pitch decks here.</div>`);
+}
+function toggleApplyCap(c){state.applyCaps.includes(c)?state.applyCaps=state.applyCaps.filter(x=>x!==c):state.applyCaps.push(c);render()}
+function submitApplication(){
+let name=document.getElementById('aName').value.trim();
+let email=document.getElementById('aEmail').value.trim();
+let tagline=document.getElementById('aTagline').value.trim();
+let pitch=document.getElementById('aPitch').value.trim();
+let fileInput=document.getElementById('aFile');
+let fileName=fileInput&&fileInput.files&&fileInput.files[0]?fileInput.files[0].name:'';
+if(!name||!email){alert('Please fill in your startup name and a contact email before submitting.');return}
+state.applications.unshift({id:'app'+Date.now(),name,email,tagline,pitch,caps:[...state.applyCaps],fileName,date:new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}),status:'Under Review'});
+state.applyCaps=[];state.applySubmitted=true;render();
+}
+function viewApplication(id){let a=state.applications.find(x=>x.id===id);modal=`<div class="modal" onclick="if(event.target===this){modal='';render()}"><div class="modalBox"><div class="row"><h3>${a.name}</h3><button class="btn" onclick="modal='';render()">✕</button></div><p class="muted">${a.tagline||'No tagline provided'}</p>
+<div class="grid g2 mt"><div class="card"><small>Contact Email</small><b>${a.email}</b></div><div class="card"><small>Applied On</small><b>${a.date}</b></div></div>
+${a.caps.length?`<div class="mt"><label>Capabilities</label><div class="tags">${a.caps.map(c=>`<span class="tag on">${c}</span>`).join('')}</div></div>`:''}
+<div class="mt"><label>Pitch</label><p class="muted">${a.pitch||'No pitch description provided.'}</p></div>
+<div class="successBox mt">${a.fileName?`📎 Resume / pitch deck received: <b>${a.fileName}</b>`:'No file was attached to this application.'}<br><small>Prototype simulation — files are held in-session only, not uploaded to a server.</small></div>
+</div></div>`;render()}
+function addToShortlist(id){let a=state.applications.find(x=>x.id===id);a.status='Shortlisted';
+if(!startups.find(s=>s.id===a.id)){startups.push({id:a.id,name:a.name,tagline:a.tagline||'Startup applicant',score:78,status:'Potential Match',why:'Added from an inbound startup application submitted through the Startup Portal.',founded:'—',hq:'—',team:'—',tech:75,exp:75,cap:75,pilot:75})}
+state.activity.push([new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}),a.name+' shortlisted from Startup Portal application']);
+render()}
+function applyPage(){
+if(state.applySubmitted){return `<div><header class="container"><div class="logo"><span class="logoMark">↔</span>GOVBRIDGE</div><a class="backLink" href="#" onclick="event.preventDefault();state.applySubmitted=false;go('landing')">← Back to Home</a></header>
+<div class="successScreen"><div class="stepIcon">✓</div><h1 style="font-size:28px">Application Submitted</h1><p class="sub">Thanks for applying! A government officer will review your profile and reach out if there's a matching pilot opportunity.</p><button class="btn dark mt" onclick="state.applySubmitted=false;go('landing')">Back to Home</button></div></div>`}
+return `<div><header class="container"><div class="logo"><span class="logoMark">↔</span>GOVBRIDGE</div><a class="backLink" href="#" onclick="event.preventDefault();go('landing')">← Back to Home</a></header>
+<div class="applyWrap">
+<span class="kicker">Startup Portal</span><h1 style="font-size:32px;margin-top:14px">Apply for a Pilot Opportunity</h1><p class="sub" style="margin:12px 0 0">Tell us about your startup and share your resume or pitch deck. Government officers reviewing open problem statements will see your application.</p>
+<div class="card mt form">
+<div><label>Startup Name *</label><input id="aName" class="input" placeholder="e.g. TrafficIQ"></div>
+<div><label>Contact Email *</label><input id="aEmail" type="email" class="input" placeholder="founder@startup.com"></div>
+<div><label>One-line Tagline</label><input id="aTagline" class="input" placeholder="What does your startup do in one line?"></div>
+<div><label>Capabilities</label><div class="tags">${caps.map(c=>`<button type="button" class="tag ${state.applyCaps.includes(c)?'on':''}" onclick="toggleApplyCap('${c}')">${c}</button>`).join('')}</div></div>
+<div><label>Pitch / Relevant Experience</label><textarea id="aPitch" class="input" rows="4" placeholder="Briefly describe your solution and past deployments..."></textarea></div>
+<div><label>Resume / Pitch Deck</label><label class="fileBox" id="aFileBox" for="aFile">📎 <span id="aFileText">Click to upload PDF, DOC or PPT</span><input id="aFile" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx" onchange="document.getElementById('aFileText').textContent=this.files[0]?this.files[0].name:'Click to upload PDF, DOC or PPT';document.getElementById('aFileBox').className=this.files[0]?'fileBox has':'fileBox'"></label></div>
+<button class="btn dark" onclick="submitApplication()">✦ Submit Application</button>
+</div></div></div>`;
+}
+function renderApp(){return `<div class="app"><aside class="sidebar"><div class="sideLogo"><div class="logo"><span class="logoMark">↔</span><span>GOVBRIDGE</span></div><small>Smart Procurement Intelligence</small></div><nav class="nav">${nav.map(n=>`<button class="${state.page===n[0]?'active':''}" onclick="go('${n[0]}')">${n[1]}${n[0]==='applications'&&state.applications.length?` (${state.applications.length})`:''}</button>`).join('')}</nav><div style="margin-top:auto;color:#cbd5e1;font-size:11px;padding:12px">Prototype MVP · v1.0</div></aside><section class="main"><div class="topbar"><input class="search" placeholder="Search problems, startups, pilots..."><div class="row">${state.demo?`<button class="btn" onclick="reset()">↻ Reset Demo</button>`:`<button class="btn dark" onclick="loadDemo()">✦ Load Demo Scenario</button>`}<span class="badge neutral">Government Officer</span></div></div><main class="content">${state.page==='dashboard'?dashboard():state.page==='problem'?problem():state.page==='matching'?matching():state.page==='applications'?applications():state.page==='pilot'?pilot():state.page==='evidence'?evidence():decisions()}</main></section></div>${modal||''}`}
+function landing(){return `<div><header class="container"><div class="logo"><span class="logoMark">↔</span>GOVBRIDGE</div><div class="portalNav"><button class="btn portal govPortal" onclick="go('dashboard')">🏛️ For Government</button><a class="btn portal startupPortal" href="#" onclick="event.preventDefault();go('apply')">🚀 For Startups</a></div></header><section class="landing"><div class="heroBg"></div><div class="heroGrid"></div><span class="kicker">AI-Powered Decision Support Platform</span><h1>GOVBRIDGE</h1><div class="tagline">Don't Procure First. Prove First.</div><p class="sub">An AI-powered decision-support platform that helps government departments identify the right startups, validate solutions through pilots, and make evidence-based decisions.</p>
+<div class="bridgeViz" aria-hidden="true"><div class="bridgeNode gov"><div class="emoji">🏛️</div><small>Government Problem</small></div><svg viewBox="0 0 600 90" preserveAspectRatio="none"><path d="M15,70 C 160,10 440,10 585,70" stroke="#cbd5e1" stroke-width="2" fill="none" stroke-dasharray="5 9"/><circle r="5" fill="#2563eb"><animateMotion dur="3.2s" repeatCount="indefinite" path="M15,70 C 160,10 440,10 585,70"/></circle><circle r="5" fill="#10b981"><animateMotion dur="3.2s" begin="1.05s" repeatCount="indefinite" path="M15,70 C 160,10 440,10 585,70"/></circle><circle r="5" fill="#f59e0b"><animateMotion dur="3.2s" begin="2.1s" repeatCount="indefinite" path="M15,70 C 160,10 440,10 585,70"/></circle></svg><div class="bridgeNode startup"><div class="emoji">🚀</div><small>Startup Solution</small></div></div>
+<div class="actions"><button class="btn dark heroLg" onclick="go('dashboard')">Explore Demo →</button><button class="btn primary heroLg" onclick="go('apply')">🚀 Apply as a Startup</button><a class="btn" href="#workflow">View Workflow</a></div></section><section id="workflow" class="workflow"><div class="steps">${[['01','Problem'],['02','Match'],['03','Pilot'],['04','Evidence'],['05','Decision']].map((x,i)=>`${i?'<div class="stepLine"></div>':''}<div class="step" style="animation-delay:${.1+i*.12}s"><div class="stepIcon">${x[0]}</div><b>${x[1]}</b></div>`).join('')}</div></section><section class="why"><h2>Why GovBridge?</h2><div class="grid g2">${['From unclear problems to structured requirements.','From hundreds of startups to explainable matches.','From scattered pilot updates to one evidence trail.','From assumptions to measurable decisions.'].map((x,i)=>`<div class="card" style="animation-delay:${i*.12}s">${x}</div>`).join('')}</div></section><footer>GovBridge · AI-Powered Procurement Intelligence Platform</footer></div>`}
+let modal='';
+function render(){document.getElementById('root').innerHTML=state.page==='landing'?landing():state.page==='apply'?applyPage():renderApp();if(modal){document.getElementById('root').insertAdjacentHTML('beforeend',modal)}}
+function go(p){modal='';state.page=p;render()}
+function toggleCap(c){state.caps.includes(c)?state.caps=state.caps.filter(x=>x!==c):state.caps.push(c);render()}
+function generate(){state.generated=true;state.activity.push(['28 Aug 2026','Officer created Problem Brief']);render()}
+function expand(id){state.expanded=state.expanded===id?null:id;render()}
+function profile(id){let s=startups.find(x=>x.id===id);modal=`<div class="modal" onclick="if(event.target===this){modal='';render()}"><div class="modalBox"><div class="row"><h3>${s.name}</h3><button class="btn" onclick="modal='';render()">✕</button></div><p class="muted">${s.tagline}</p><div class="grid g3 mt"><div class="card"><small>Founded</small><b>${s.founded}</b></div><div class="card"><small>HQ</small><b>${s.hq}</b></div><div class="card"><small>Team</small><b>${s.team}</b></div></div><div class="successBox mt">✓ GST Registration · Company Registration · Relevant Experience · Technical Proposal<br><small>Prototype simulation — not a real verification system.</small></div></div></div>`;render()}
+function selectStartup(id){let s=startups.find(x=>x.id===id);modal=`<div class="modal"><div class="modalBox"><h3>Select ${s.name} for pilot?</h3><p class="muted">This moves the problem into the pilot phase and records the selection in the audit trail.</p><div class="modalActions"><button class="btn" onclick="modal='';render()">Cancel</button><button class="btn primary" onclick="confirmStartup('${id}')">Confirm Selection</button></div></div></div>`;render()}
+function confirmStartup(id){state.selected=startups.find(x=>x.id===id);state.activity.push(['28 Aug 2026',state.selected.name+' selected for pilot']);modal='';render()}
+function updateMilestone(id){let m=state.milestones.find(x=>x.id===id);modal=`<div class="modal"><div class="modalBox"><h3>Update: ${m.title}</h3><div class="form mt"><div><label>Status</label><select id="ms" class="input"><option>Pending</option><option>In Progress</option><option>Completed</option></select></div><div><label>Result</label><input id="mr" class="input" value="${m.result||''}"></div></div><div class="modalActions"><button class="btn" onclick="modal='';render()">Cancel</button><button class="btn primary" onclick="saveMilestone('${id}')">Save Update</button></div></div></div>`;render()}
+function saveMilestone(id){let m=state.milestones.find(x=>x.id===id);m.status=document.getElementById('ms').value;m.result=document.getElementById('mr').value;state.activity.push(['28 Aug 2026','Milestone updated: '+m.title]);modal='';render()}
+function decision(d){modal=`<div class="modal"><div class="modalBox"><h3>${d} TrafficIQ?</h3><p class="muted">This records the officer's final decision on the pilot evidence and adds it to the audit trail.</p><div class="modalActions"><button class="btn" onclick="modal='';render()">Cancel</button><button class="btn dark" onclick="confirmDecision('${d}')">Confirm ${d}</button></div></div></div>`;render()}
+function confirmDecision(d){state.decision=d;state.activity.push(['28 Aug 2026','Officer recorded decision: '+d]);modal='';render()}
+function loadDemo(){state.demo=true;state.generated=true;state.selected=startups[0];state.activity=[['27 Aug 2026','Officer created Problem Brief'],['27 Aug 2026','GovBridge generated startup shortlist'],['28 Aug 2026','TrafficIQ selected for pilot'],['02 Sep 2026','Pilot started'],['20 Sep 2026','Mid-pilot review completed']];go('dashboard')}
+function reset(){state.demo=false;state.generated=false;state.selected=null;state.decision=null;state.activity=[];go('dashboard')}
+render();
+</script>
+</body>
+</html>
